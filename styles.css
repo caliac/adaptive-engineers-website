@@ -145,3 +145,10 @@ section { padding-block: clamp(3rem, 7vw, 5.5rem); }
 .site-footer p { margin: 0 0 .3rem; }
 .site-footer strong { color: var(--white); }
 .site-footer a { color: var(--accent); }
+
+/* Home page: links to the other pages */
+.page-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.page-link { display: block; height: 100%; color: var(--text); text-decoration: none; }
+.page-link h3::after { content: "\00a0\2192"; }
+.page-link:hover { border-color: var(--ink-soft); }
+.page-link:hover h3 { text-decoration: underline; }
