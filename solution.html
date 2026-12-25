@@ -44,7 +44,34 @@
       </div>
     </div>
 
-    <section>
+    <section id="videos">
+      <div class="wrap">
+        <div class="two-col">
+          <div>
+            <h2 class="video-title">Sensor attachment</h2>
+            <!-- Video: upload a file named sensor-attachment.mp4 next to this page and it appears here by itself -->
+            <div class="video-box">
+              <video controls playsinline preload="metadata" aria-label="Sensor attachment video">
+                <source src="sensor-attachment.mp4" type="video/mp4" onerror="this.closest('.video-box').classList.add('no-video')">
+              </video>
+              <p class="video-soon">Video coming soon</p>
+            </div>
+          </div>
+          <div>
+            <h2 class="video-title">Haptic wristwatch</h2>
+            <!-- Video: upload a file named haptic-wristwatch.mp4 next to this page and it appears here by itself -->
+            <div class="video-box">
+              <video controls playsinline preload="metadata" aria-label="Haptic wristwatch video">
+                <source src="haptic-wristwatch.mp4" type="video/mp4" onerror="this.closest('.video-box').classList.add('no-video')">
+              </video>
+              <p class="video-soon">Video coming soon</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="after-videos">
       <div class="wrap">
         <div class="two-col spaced">
           <div class="card">
