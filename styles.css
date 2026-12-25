@@ -153,13 +153,59 @@ section { padding-block: clamp(3rem, 6vw, 5rem); }
 .note { margin: 2.2rem 0 0; max-width: 42rem; }
 
 /* Team: three avatars sitting on one connecting circle */
-.team { --avatar: clamp(76px, 20vw, 120px); list-style: none; padding: 0; position: relative; width: min(68vw, 400px); aspect-ratio: 1; margin: calc(var(--avatar) / 2) auto 0; border: 6px solid var(--leaf); border-radius: 50%; }
-.team li { position: absolute; width: var(--avatar); transform: translate(-50%, calc(var(--avatar) / -2)); text-align: center; }
+.team {
+  --avatar: clamp(76px, 20vw, 120px);
+  list-style: none;
+  padding: 0;
+  position: relative;
+  width: min(68vw, 400px);
+  aspect-ratio: 1;
+  margin: calc(var(--avatar) / 2) auto 11rem;
+  border: 6px solid var(--leaf);
+  border-radius: 50%;
+}
+.team li {
+  position: absolute;
+  width: clamp(140px, 28vw, 210px);
+  transform: translate(-50%, calc(var(--avatar) / -2));
+  text-align: center;
+}
 .team li:nth-child(1) { left: 50%; top: 0; }
 .team li:nth-child(2) { left: 6.7%; top: 75%; }
 .team li:nth-child(3) { left: 93.3%; top: 75%; }
-.avatar { width: var(--avatar); height: var(--avatar); border-radius: 50%; background: var(--pink); color: var(--maroon); box-shadow: 0 0 0 8px var(--white); font-weight: 800; font-size: 2.4rem; display: grid; place-items: center; margin: 0 0 .8rem; }
-.team strong { display: block; white-space: nowrap; color: var(--maroon); }
+.avatar {
+  width: var(--avatar);
+  height: var(--avatar);
+  border-radius: 50%;
+  background: var(--pink);
+  color: var(--maroon);
+  box-shadow: 0 0 0 8px var(--white);
+  overflow: hidden;
+  margin: 0 auto .6rem;
+}
+.avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.team strong {
+  display: block;
+  color: var(--maroon);
+  font-family: var(--font-head);
+  font-size: 1.15rem;
+  margin-bottom: .2rem;
+}
+.role {
+  margin: 0;
+  font-size: .95rem;
+  line-height: 1.35;
+  color: var(--text);
+  background: var(--white);
+  padding: .2rem .35rem;
+  border-radius: 4px;
+}
 
 /* Footer */
 .site-footer { background: var(--green); color: var(--white); padding-block: 2rem; font-size: 1.1rem; }
