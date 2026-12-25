@@ -30,6 +30,7 @@
         <a href="solution.html" aria-current="page">Solution</a>
         <a href="metrics.html">Metrics</a>
         <a href="audience.html">Who it's for</a>
+        <a href="future.html">Future steps</a>
         <a href="team.html">Team</a>
       </nav>
     </div>
@@ -56,6 +57,7 @@
               </video>
               <p class="video-soon">Video coming soon</p>
             </div>
+            <p class="video-parts"><strong>Parts shown:</strong> Lid, time-of-flight sensor, power switch, Seeed XIAO ESP32-C3 board, battery, case, and magnet.</p>
           </div>
           <div>
             <h2 class="video-title">Haptic wristwatch</h2>
@@ -66,6 +68,7 @@
               </video>
               <p class="video-soon">Video coming soon</p>
             </div>
+            <p class="video-parts"><strong>Parts shown:</strong> Lid, antenna, vibration motor, transistor, Seeed XIAO ESP32-C3 board, power switch, battery, case, and watch band.</p>
           </div>
         </div>
       </div>
@@ -106,6 +109,21 @@
             <p>Inconspicuous and lightweight, with upper-body detection at a fraction of the cost.</p>
           </div>
         </div>
+
+        <!-- Cost pie chart: to change prices, edit COSTS near the bottom of this file -->
+        <div class="costs" id="costs" hidden>
+          <h3>Where the cost goes</h3>
+          <div class="costs-body">
+            <div class="pie-box">
+              <svg id="pie" viewBox="-105 -105 210 210" aria-hidden="true"></svg>
+              <div class="pie-tip" id="pie-tip" hidden></div>
+            </div>
+            <div>
+              <ul class="pie-key" id="pie-key"></ul>
+              <p class="pie-total" id="pie-total"></p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -116,5 +134,109 @@
       <p>Made by the Adaptive Engineers</p>
     </div>
   </footer>
+
+  <script>
+    // COSTS: one line per component. "each" is the price of one, in dollars.
+    // The totals and percentages are worked out for you.
+    const COSTS = [
+      { name: "ESP32",             quantity: 3, each: 6.66 },
+      { name: "Battery",           quantity: 3, each: 6.00 },
+      { name: "Sensor",            quantity: 1, each: 13.00 },
+      { name: "Wrist straps",      quantity: 2, each: 3.00 },
+      { name: "Vibration motor",   quantity: 2, each: 0.80 },
+      { name: "Filament",          quantity: 3, each: 0.30 },
+      { name: "Wires/Heatshrink",  quantity: 8, each: 0.10 },
+    ];
+
+    (function () {
+      const items = COSTS.map(c => ({ ...c, price: c.quantity * c.each })).filter(c => c.price > 0).sort((a, b) => b.price - a.price);
+      if (!items.length) return;
+      const $ = id => document.getElementById(id);
+      const total = items.reduce((t, c) => t + c.price, 0);
+      const money = n => "$" + n.toFixed(2);
+      const percent = n => { const p = n / total * 100; return p < 1 ? "<1%" : Math.round(p) + "%"; };
+      const svgEl = name => document.createElementNS("http://www.w3.org/2000/svg", name);
+
+      // Shades of pink, darkest for the biggest cost
+      const dark = [122, 18, 62], mid = [222, 74, 128], light = [250, 200, 215];
+      const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+      const shade = i => {
+        const t = items.length < 2 ? 0 : i / (items.length - 1);
+        return "rgb(" + (t < .5 ? mix(dark, mid, t * 2) : mix(mid, light, t * 2 - 1)) + ")";
+      };
+      const point = turn => (100 * Math.sin(turn * 2 * Math.PI)).toFixed(3) + " " + (-100 * Math.cos(turn * 2 * Math.PI)).toFixed(3);
+      const wedge = (from, to) => to - from > .9999
+        ? "M0 -100A100 100 0 1 1 0 100A100 100 0 1 1 0 -100Z"
+        : "M0 0L" + point(from) + "A100 100 0 " + (to - from > .5 ? 1 : 0) + " 1 " + point(to) + "Z";
+
+      const tip = $("pie-tip"), box = $("pie").parentElement;
+      let start = 0;
+      items.forEach((c, i) => {
+        c.from = start; c.to = start += c.price / total;
+        c.slice = svgEl("path");
+        c.slice.setAttribute("class", "slice");
+        c.slice.setAttribute("fill", shade(i));
+        $("pie").append(c.slice);
+
+        c.row = document.createElement("li");
+        c.row.tabIndex = 0;
+        const dot = document.createElement("span"), name = document.createElement("span"), pct = document.createElement("strong"), cost = document.createElement("span");
+        dot.className = "dot"; dot.style.background = shade(i);
+        name.textContent = c.name; pct.textContent = percent(c.price);
+        cost.className = "sr-only"; cost.textContent = ", " + money(c.price);
+        c.row.append(dot, name, pct, cost);
+        $("pie-key").append(c.row);
+
+        const show = e => {
+          items.forEach(o => { o.slice.classList.toggle("dim", o !== c); o.row.classList.toggle("on", o === c); });
+          tip.textContent = "";
+          const n = document.createElement("span"), p = document.createElement("strong");
+          n.textContent = c.name + (c.quantity > 1 ? " (" + c.quantity + " × " + money(c.each) + ")" : ""); p.textContent = money(c.price);
+          tip.append(p, n);
+          tip.hidden = false;
+          const r = box.getBoundingClientRect(), middle = (c.from + c.to) * Math.PI, overPie = e && e.currentTarget === c.slice;
+          tip.style.left = (overPie ? e.clientX - r.left : r.width * (.5 + .3 * Math.sin(middle))) + "px";
+          tip.style.top = (overPie ? e.clientY - r.top : r.height * (.5 - .3 * Math.cos(middle))) + "px";
+        };
+        const hide = () => { tip.hidden = true; items.forEach(o => { o.slice.classList.remove("dim"); o.row.classList.remove("on"); }); };
+        for (const el of [c.slice, c.row]) {
+          el.addEventListener("pointermove", show);
+          el.addEventListener("pointerdown", show);
+          el.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") hide(); });
+        }
+        c.row.addEventListener("focus", show);
+        c.row.addEventListener("blur", hide);
+      });
+      $("pie-total").textContent = "Total parts cost: " + money(total);
+
+      // Draw everything up to the clock hand
+      const hand = svgEl("line");
+      hand.setAttribute("class", "hand");
+      $("pie").append(hand);
+      const draw = turn => {
+        items.forEach(c => {
+          c.slice.setAttribute("d", turn > c.from ? wedge(c.from, Math.min(c.to, turn)) : "");
+          c.row.classList.toggle("shown", turn > c.from);
+        });
+        const [x, y] = point(turn).split(" ");
+        hand.setAttribute("x2", x); hand.setAttribute("y2", y);
+        hand.style.display = turn < 1 ? "" : "none";
+      };
+      $("costs").hidden = false;
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return draw(1);
+      draw(0);
+      new IntersectionObserver((seen, watcher) => {
+        if (!seen.some(s => s.isIntersecting)) return;
+        watcher.disconnect();
+        let began;
+        requestAnimationFrame(function step(now) {
+          began ??= now;
+          const turn = Math.min(1, (now - began) / 3500);
+          draw(turn);
+          if (turn < 1) requestAnimationFrame(step);
+        });
+      }, { threshold: .4 }).observe(box);
+    })();
+  </script>
 </body>
 </html>
