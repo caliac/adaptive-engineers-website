@@ -101,28 +101,146 @@ a { color: var(--green); }
 .no-video .video-soon { display: block; margin: 0; font-weight: 700; color: var(--green); }
 .after-videos { padding-top: 0; }
 .video-parts { margin-top: 1rem; font-size: 1.1rem; }
+
 .sensor-img, .motor-img {
   display: block;
   width: 100%;
-  max-width: 350px; /* Change this to make it smaller or larger */
   height: auto;
-  margin: 2rem auto; /* Adds spacing above/below and centers it */
-  border-radius: 12px; /* Optional: softens the corners to match cards */
+  border-radius: 12px;
 }
 
-/* Haptic coin motor rapid side-to-side buzzer animation */
+/* Wrapper around motor image so vibration lines move together with it */
+.motor-stage {
+  position: relative;
+  width: 100%;
+  max-width: 350px;
+  margin: 2rem auto;
+  animation: buzzer-shake 0.35s linear infinite;
+}
+
+.motor-stage .motor-img {
+  margin: 0;
+}
+
+.vibe-lines {
+  position: absolute;
+  inset: -14px -22px;
+  width: calc(100% + 44px);
+  height: calc(100% + 28px);
+  pointer-events: none;
+  overflow: visible;
+}
+
+.vibe-arc {
+  fill: none;
+  stroke: var(--maroon);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: .85;
+  animation: vibe-wave 0.35s ease-in-out infinite alternate;
+}
+
+.vibe-arc.outer {
+  stroke: var(--green);
+  stroke-width: 2.5;
+  animation-delay: 0.08s;
+}
+
 @keyframes buzzer-shake {
   0%, 100% { transform: translateX(0); }
   10%, 30%, 50%, 70%, 90% { transform: translateX(-6px); }
   20%, 40%, 60%, 80% { transform: translateX(6px); }
 }
 
-.motor-img {
-  animation: buzzer-shake 0.35s linear infinite;
+@keyframes vibe-wave {
+  0% { opacity: .45; transform: scale(0.97); transform-origin: center; }
+  100% { opacity: 1; transform: scale(1.03); transform-origin: center; }
+}
+
+/* Wrapper around sensor image so scan rays come out of the small rectangle */
+.sensor-stage {
+  position: relative;
+  width: 100%;
+  max-width: 350px;
+  margin: 2rem auto;
+}
+
+.sensor-stage .sensor-img {
+  margin: 0;
+}
+
+.scan-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* Adjust x1/y1 in HTML if the small rectangle on your photo is in a different spot */
+.scan-ray {
+  stroke: var(--green);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 8 7;
+  animation: lidar-scan 1.4s linear infinite;
+}
+
+.scan-ray.ray-2 {
+  stroke: var(--maroon);
+  animation-delay: -0.45s;
+}
+
+.scan-ray.ray-3 {
+  animation-delay: -0.9s;
+}
+
+.scan-pulse {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 2;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: scan-ping 1.6s ease-out infinite;
+}
+
+.scan-pulse.ping-2 {
+  stroke: var(--maroon);
+  animation-delay: 0.8s;
+}
+
+@keyframes lidar-scan {
+  0% {
+    stroke-dashoffset: 30;
+    opacity: .35;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: .35;
+  }
+}
+
+@keyframes scan-ping {
+  0% {
+    opacity: .85;
+    transform: scale(0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .motor-img {
+  .motor-stage,
+  .vibe-arc,
+  .scan-ray,
+  .scan-pulse {
     animation: none;
   }
 }

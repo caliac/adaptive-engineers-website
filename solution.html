@@ -80,12 +80,32 @@
           <div class="card">
             <h2 class="card-title">LiDAR detection</h2>
             <p>A multipixel Time of Flight LiDAR VL53L5CX sensor looks for obstacles at upper-body height, the zone a white cane can't reach. With 45 degrees of coverage both horizontally and vertically (63 degrees diagonally), the sensor provides comprehensive obstacle detection of obscure objects.</p>
-            <img class="sensor-img" src="images/VL53L5CX.jpg" alt="vl53l5cx lidar sensor">
+            <div class="sensor-stage">
+              <img class="sensor-img" src="images/VL53L5CX.jpg" alt="vl53l5cx lidar sensor">
+              <!-- viewBox uses 0..100 percentages so you can aim (x1, y1) at the sensor rectangle -->
+              <svg class="scan-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <line class="scan-ray" x1="50" y1="45" x2="18" y2="10"></line>
+                <line class="scan-ray ray-2" x1="50" y1="45" x2="50" y2="6"></line>
+                <line class="scan-ray ray-3" x1="50" y1="45" x2="82" y2="10"></line>
+                <ellipse class="scan-pulse" cx="50" cy="24" rx="22" ry="7"></ellipse>
+                <ellipse class="scan-pulse ping-2" cx="50" cy="24" rx="22" ry="7"></ellipse>
+              </svg>
+            </div>
           </div>
           <div class="card">
             <h2 class="card-title">Haptic, directional feedback</h2>
             <p>Rather than relying on audio or a device to hold, the user feels haptic vibrational feedback on their wrists that reveals where obstacles are, providing directional awareness and independence.</p>
-            <img class="motor-img" src="images/coinmotor.webp" alt="vibration coin motor">
+            <div class="motor-stage">
+              <img class="motor-img" src="images/coinmotor.webp" alt="vibration coin motor">
+              <svg class="vibe-lines" viewBox="0 0 360 260" aria-hidden="true">
+                <!-- Left curved vibration arcs -->
+                <path class="vibe-arc" d="M 38 78 Q 22 130 38 182"></path>
+                <path class="vibe-arc outer" d="M 22 62 Q 0 130 22 198"></path>
+                <!-- Right curved vibration arcs -->
+                <path class="vibe-arc" d="M 322 78 Q 338 130 322 182"></path>
+                <path class="vibe-arc outer" d="M 338 62 Q 360 130 338 198"></path>
+              </svg>
+            </div>
           </div>
         </div>
       </div>
