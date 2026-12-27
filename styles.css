@@ -104,7 +104,7 @@ a { color: var(--green); }
 .sensor-img, .motor-img {
   display: block;
   width: 100%;
-  max-width: 350px; /* Change this to make it smaller or larger */
+  max-width: 500px; /* Change this to make it smaller or larger */
   height: auto;
   margin: 2rem auto; /* Adds spacing above/below and centers it */
   border-radius: 12px; /* Optional: softens the corners to match cards */
