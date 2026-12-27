@@ -101,7 +101,7 @@ a { color: var(--green); }
 .no-video .video-soon { display: block; margin: 0; font-weight: 700; color: var(--green); }
 .after-videos { padding-top: 0; }
 .video-parts { margin-top: 1rem; font-size: 1.1rem; }
-.page-img {
+.sensor-img, .motor-img {
   display: block;
   width: 100%;
   max-width: 350px; /* Change this to make it smaller or larger */
