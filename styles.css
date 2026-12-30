@@ -350,6 +350,15 @@ section { padding-block: clamp(3rem, 6vw, 5rem); }
   border-radius: 4px;
 }
 
+.compare {
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+}
+
+.compare > * {
+  min-width: 0;
+}
+
 /* Footer */
 .site-footer { background: var(--green); color: var(--white); padding-block: 2rem; font-size: 1.1rem; }
 .site-footer p { margin: 0 0 .2rem; }
