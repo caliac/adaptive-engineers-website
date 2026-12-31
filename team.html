@@ -1,7 +1,8 @@
+
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>The Team | INNOVision</title>
@@ -16,14 +17,154 @@
   <meta name="twitter:card" content="summary">
 
   <link rel="stylesheet" href="styles.css">
+
+  <style>
+    /* Responsive team layout */
+
+    .team-flip-grid {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 1.5rem !important;
+      width: 100% !important;
+      aspect-ratio: auto !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: none !important;
+      border-radius: 0 !important;
+    }
+
+    .team-flip-grid > li {
+      position: relative !important;
+      left: auto !important;
+      top: auto !important;
+      width: 100% !important;
+      transform: none !important;
+      perspective: 1000px;
+      list-style: none;
+    }
+
+    /* Card dimensions and interaction */
+
+    .flip-card {
+      position: relative;
+      width: 100%;
+      height: 340px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      outline-offset: 5px;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .flip-front,
+    .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+    }
+
+    /* Front of the cards */
+
+    .flip-front {
+      background: var(--pink);
+      border: 2px solid var(--leaf);
+      border-radius: 22px 6px 22px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      box-shadow: 0 5px 14px rgba(90, 15, 36, 0.08);
+    }
+
+    /* The corner gently lifts on hover */
+
+    @media (hover: hover) {
+      .flip-card:hover .flip-front::after {
+        opacity: 0.55;
+        transform: translate(3px, 3px);
+      }
+    }
+
+    /* Back of the cards */
+
+    .flip-back {
+      transform: rotateY(180deg);
+      background: var(--green-pale);
+      border: 2px solid var(--green);
+      border-radius: 6px 22px 6px 22px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .flip-back-divider {
+      width: 45px;
+      height: 3px;
+      background: var(--leaf);
+      margin: 12px auto 18px;
+    }
+
+    /* Tablet: two cards per row */
+
+    @media (max-width: 800px) {
+      .team-flip-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 1.25rem !important;
+      }
+    }
+
+    /* Mobile: one card per row */
+
+    @media (max-width: 540px) {
+      .team-flip-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 1.5rem !important;
+        justify-items: center;
+      }
+
+      .team-flip-grid > li {
+        width: 100% !important;
+        max-width: 380px;
+      }
+
+      .flip-card {
+        height: 340px;
+      }
+    }
+
+    /* Respect reduced-motion preferences */
+
+    @media (prefers-reduced-motion: reduce) {
+      .flip-inner,
+      .flip-front::after {
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
+
   <a class="skip" href="#main">Skip to main content</a>
 
+  <!-- HEADER -->
   <header class="site-header">
     <div class="wrap">
+
       <a class="brand" href="index.html">INNO<span>Vision</span></a>
+
       <nav class="nav" aria-label="Main">
         <a href="index.html">Home</a>
         <a href="problem.html">Problem</a>
@@ -33,47 +174,410 @@
         <a href="future.html">Future steps</a>
         <a href="team.html" aria-current="page">Team</a>
       </nav>
+
     </div>
   </header>
 
+
   <main id="main">
+
+    <!-- PAGE INTRODUCTION -->
     <div class="page-head">
       <div class="wrap">
+
         <span class="section-label">The team</span>
+
         <h1 class="page-title">Meet the team</h1>
-        <p class="intro">We are competing in the 2026-2027 Conrad Challenge to help people who are blind or visually impaired move with more confidence.</p>
+
+        <p class="intro">
+          We are competing in the 2026-2027 Conrad Challenge to help people who are blind or visually impaired move with more confidence.
+        </p>
+
       </div>
     </div>
 
+
+    <!-- TEAM CARDS -->
     <section>
       <div class="wrap">
-        <ul class="team">
+
+        <ul class="team team-flip-grid">
+
+          <!-- ALYSSA -->
           <li>
-            <div class="avatar"><img src="images/alyssa.jpeg" alt="Portrait of Alyssa"></div>
-            <strong>Alyssa</strong>
-            <p class="role">Helps lead the team with ideas, programming, and hardware</p>
+            <div class="flip-card" tabindex="0" role="group"
+              aria-label="Alyssa's team profile. Hover or tap to flip the card.">
+
+              <div class="flip-inner">
+
+                <!-- FRONT -->
+                <div class="flip-front">
+
+                  <div class="avatar" style="
+                    width: 145px;
+                    height: 145px;
+                    margin: 0 auto 1rem;
+                    box-shadow: 0 0 0 6px var(--white);
+                  ">
+                    <img src="images/alyssa.jpeg" alt="Portrait of Alyssa">
+                  </div>
+
+                  <strong style="font-size: 1.65rem;">Alyssa</strong>
+
+                  <!-- FLIP INDICATOR -->
+                  <svg aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    width="19"
+                    height="19"
+                    style="
+                      position: absolute;
+                      bottom: 15px;
+                      right: 15px;
+                      color: var(--green);
+                      opacity: 0.65;
+                    ">
+                    <path
+                      d="M20 11a8.1 8.1 0 0 0-15.5-2M4 4v5h5"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M4 13a8.1 8.1 0 0 0 15.5 2M20 20v-5h-5"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+
+                </div>
+
+                <!-- BACK -->
+                <div class="flip-back">
+
+                  <strong style="font-size: 1.6rem;">Alyssa</strong>
+
+                  <div class="flip-back-divider"></div>
+
+                  <p style="font-size: 1rem; line-height: 1.6;">
+                    [insert bio]
+                  </p>
+
+                  <!-- LINKEDIN LINK -->
+                  <a
+                    href="https://www.linkedin.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Visit Alyssa's LinkedIn profile"
+                    onclick="event.stopPropagation()"
+                    style="
+                      position: absolute;
+                      bottom: 13px;
+                      left: 15px;
+                      color: #0A66C2;
+                      text-decoration: none;
+                      line-height: 1;
+                    "
+                  >
+                    <svg viewBox="0 0 24 24"
+                      width="17"
+                      height="17"
+                      fill="currentColor"
+                      aria-hidden="true">
+                      <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52zM7.34 18.34H4.67V9.01h2.67v9.33zM6 7.73a1.55 1.55 0 1 1 0-3.1 1.55 1.55 0 0 1 0 3.1zm12.34 10.61h-2.67v-4.54c0-1.08-.02-2.47-1.5-2.47-1.5 0-1.73 1.17-1.73 2.39v4.62H9.77V9.01h2.56v1.28h.04c.36-.67 1.23-1.37 2.53-1.37 2.7 0 3.2 1.78 3.2 4.1v5.32z"/>
+                    </svg>
+                  </a>
+
+                </div>
+
+              </div>
+            </div>
           </li>
+
+
+          <!-- CALIA -->
           <li>
-            <div class="avatar"><img src="images/calia.jpeg" alt="Portrait of Calia"></div>
-            <strong>Calia</strong>
-            <p class="role">Helps with programming and assembly</p>
+            <div class="flip-card" tabindex="0" role="group"
+              aria-label="Calia's team profile. Hover or tap to flip the card.">
+
+              <div class="flip-inner">
+
+                <!-- FRONT -->
+                <div class="flip-front">
+
+                  <div class="avatar" style="
+                    width: 145px;
+                    height: 145px;
+                    margin: 0 auto 1rem;
+                    box-shadow: 0 0 0 6px var(--white);
+                  ">
+                    <img src="images/calia.jpeg" alt="Portrait of Calia">
+                  </div>
+
+                  <strong style="font-size: 1.65rem;">Calia</strong>
+
+                  <!-- FLIP INDICATOR -->
+                  <svg aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    width="19"
+                    height="19"
+                    style="
+                      position: absolute;
+                      bottom: 15px;
+                      right: 15px;
+                      color: var(--green);
+                      opacity: 0.65;
+                    ">
+                    <path
+                      d="M20 11a8.1 8.1 0 0 0-15.5-2M4 4v5h5"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M4 13a8.1 8.1 0 0 0 15.5 2M20 20v-5h-5"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+
+                </div>
+
+                <!-- BACK -->
+                <div class="flip-back">
+
+                  <strong style="font-size: 1.6rem;">Calia</strong>
+
+                  <div class="flip-back-divider"></div>
+
+                  <p style="font-size: 1rem; line-height: 1.6;">
+                    [insert bio]
+                  </p>
+
+                  <!-- LINKEDIN LINK -->
+                  <a
+                    href="https://www.linkedin.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Visit Calia's LinkedIn profile"
+                    onclick="event.stopPropagation()"
+                    style="
+                      position: absolute;
+                      bottom: 13px;
+                      left: 15px;
+                      color: #0A66C2;
+                      text-decoration: none;
+                      line-height: 1;
+                    "
+                  >
+                    <svg viewBox="0 0 24 24"
+                      width="17"
+                      height="17"
+                      fill="currentColor"
+                      aria-hidden="true">
+                      <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52zM7.34 18.34H4.67V9.01h2.67v9.33zM6 7.73a1.55 1.55 0 1 1 0-3.1 1.55 1.55 0 0 1 0 3.1zm12.34 10.61h-2.67v-4.54c0-1.08-.02-2.47-1.5-2.47-1.5 0-1.73 1.17-1.73 2.39v4.62H9.77V9.01h2.56v1.28h.04c.36-.67 1.23-1.37 2.53-1.37 2.7 0 3.2 1.78 3.2 4.1v5.32z"/>
+                    </svg>
+                  </a>
+
+                </div>
+
+              </div>
+            </div>
           </li>
+
+
+          <!-- CLAIRE -->
           <li>
-            <div class="avatar"><img src="images/claire.jpeg" alt="Portrait of Claire"></div>
-            <strong>Claire</strong>
-            <p class="role">Helps with design and assembly</p>
+            <div class="flip-card" tabindex="0" role="group"
+              aria-label="Claire's team profile. Hover or tap to flip the card.">
+
+              <div class="flip-inner">
+
+                <!-- FRONT -->
+                <div class="flip-front">
+
+                  <div class="avatar" style="
+                    width: 145px;
+                    height: 145px;
+                    margin: 0 auto 1rem;
+                    box-shadow: 0 0 0 6px var(--white);
+                  ">
+                    <img src="images/claire.jpeg" alt="Portrait of Claire">
+                  </div>
+
+                  <strong style="font-size: 1.65rem;">Claire</strong>
+
+                  <!-- FLIP INDICATOR -->
+                  <svg aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    width="19"
+                    height="19"
+                    style="
+                      position: absolute;
+                      bottom: 15px;
+                      right: 15px;
+                      color: var(--green);
+                      opacity: 0.65;
+                    ">
+                    <path
+                      d="M20 11a8.1 8.1 0 0 0-15.5-2M4 4v5h5"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M4 13a8.1 8.1 0 0 0 15.5 2M20 20v-5h-5"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+
+                </div>
+
+                <!-- BACK -->
+                <div class="flip-back">
+
+                  <strong style="font-size: 1.6rem;">Claire</strong>
+
+                  <div class="flip-back-divider"></div>
+
+                  <p style="font-size: 1rem; line-height: 1.6;">
+                    [insert bio]
+                  </p>
+
+                  <!-- LINKEDIN LINK -->
+                  <a
+                    href="https://www.linkedin.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Visit Claire's LinkedIn profile"
+                    onclick="event.stopPropagation()"
+                    style="
+                      position: absolute;
+                      bottom: 13px;
+                      left: 15px;
+                      color: #0A66C2;
+                      text-decoration: none;
+                      line-height: 1;
+                    "
+                  >
+                    <svg viewBox="0 0 24 24"
+                      width="17"
+                      height="17"
+                      fill="currentColor"
+                      aria-hidden="true">
+                      <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52zM7.34 18.34H4.67V9.01h2.67v9.33zM6 7.73a1.55 1.55 0 1 1 0-3.1 1.55 1.55 0 0 1 0 3.1zm12.34 10.61h-2.67v-4.54c0-1.08-.02-2.47-1.5-2.47-1.5 0-1.73 1.17-1.73 2.39v4.62H9.77V9.01h2.56v1.28h.04c.36-.67 1.23-1.37 2.53-1.37 2.7 0 3.2 1.78 3.2 4.1v5.32z"/>
+                    </svg>
+                  </a>
+
+                </div>
+
+              </div>
+            </div>
           </li>
+
         </ul>
+
       </div>
     </section>
+
   </main>
 
+
+  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="wrap">
-      <p><strong>INNO<span>Vision</span></strong> &middot; Strength In Your Own Stride</p>
+
+      <p>
+        <strong>INNO<span>Vision</span></strong> &middot;
+        Strength In Your Own Stride
+      </p>
+
       <p>Made by the Adaptive Engineers</p>
+
       <p>TheAdaptiveEngineers@gmail.com</p>
+
     </div>
   </footer>
+
+
+  <!-- CARD FLIP INTERACTIONS -->
+  <script>
+    document.querySelectorAll('.flip-card').forEach(card => {
+
+      const inner = card.querySelector('.flip-inner');
+
+      const canHover = window.matchMedia(
+        '(hover: hover) and (pointer: fine)'
+      );
+
+      function flip() {
+        const isFlipped =
+          inner.style.transform === 'rotateY(180deg)';
+
+        inner.style.transform = isFlipped
+          ? ''
+          : 'rotateY(180deg)';
+      }
+
+      // Desktop: flip when hovering over the card
+      card.addEventListener('mouseenter', () => {
+        if (canHover.matches) {
+          inner.style.transform = 'rotateY(180deg)';
+        }
+      });
+
+      // Desktop: return to the front when the mouse leaves
+      card.addEventListener('mouseleave', () => {
+        if (canHover.matches) {
+          inner.style.transform = '';
+        }
+      });
+
+      // Mobile: tap to flip and tap again to return
+      card.addEventListener('click', event => {
+        if (event.pointerType === 'touch' || !canHover.matches) {
+          flip();
+        }
+      });
+
+      // Keyboard: Enter or Space flips the card
+      card.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          flip();
+        }
+      });
+
+      // Keyboard focus behavior on desktop
+      card.addEventListener('focus', () => {
+        if (canHover.matches) {
+          inner.style.transform = 'rotateY(180deg)';
+        }
+      });
+
+      card.addEventListener('blur', () => {
+        if (canHover.matches) {
+          inner.style.transform = '';
+        }
+      });
+
+    });
+  </script>
+
 </body>
 </html>
